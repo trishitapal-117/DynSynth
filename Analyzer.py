@@ -1,17 +1,38 @@
-from analyzer import analyze_cnf
+def analyze_cnf(clauses):
+    variables = set()
+    positive = 0
+    negative = 0
 
-print("===== ADAPTIVE DPSYNTH =====")
+    for clause in clauses:
+        for literal in clause:
+            if literal.startswith("-"):
+                variables.add(literal[1:])
+                negative += 1
+            else:
+                variables.add(literal)
+                positive += 1
 
-clauses = [
-    ["a", "b"],
-    ["-a", "c"]
-]
+    total_variables = len(variables)
+    total_clauses = len(clauses)
 
-result = analyze_cnf(clauses)
+    if total_variables > 0:
+        ratio = total_clauses / total_variables
+    else:
+        ratio = 0
 
-print("\nCNF ANALYSIS RESULTS")
+    return {
+        "variables": total_variables,
+        "clauses": total_clauses,
+        "positive_literals": positive,
+        "negative_literals": negative,
+        "clause_variable_ratio": ratio
+    }
 
-for key, value in result.items():
-    print(key, ":", value)
+if __name__ == "__main__":
+    clauses = [["A", "-B"], ["B", "C"]]
+    result = analyze_cnf(clauses)
+    print(result)
+
+
 
 
