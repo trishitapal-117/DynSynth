@@ -1,3 +1,4 @@
+(Summarised over Gemini, referred from Research Gate)
 In formal methods and electronic design automation (EDA), dynamic programming (DP) for Boolean synthesis tackles a classic bottleneck: computing realizability (whether a valid output exists for every input) and extracting Skolem/witness functions g_i(x) from a relational specification F(x, y) without enumerating exponential truth tables or blowing up monolithic decision diagrams.  
 
 The Problem Setup
